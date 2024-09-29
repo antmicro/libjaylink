@@ -9,36 +9,35 @@ compatible devices.
 libjaylink requires the following packages:
 
  - GCC (>= 4.0) or Clang
- - Make
+
  - pkg-config >= 0.23
  - libusb >= 1.0.9 (optional)
  - Doxygen (optional, only required for API documentation)
 
-If you're building libjaylink from Git, the following packages are additionally
-required:
+If you're building libjaylink from Git, the following packages are additionally required:
 
  - Git
- - Libtool
- - Autoconf >= 2.64
- - Automake >= 1.9
-
+ - Meson >= 0.53.0
+ - Ninja >= 1.10.0
 
 ## Building and installing
 
-In order to get and build the latest Git version of libjaylink, run the
-following commands:
+In order to get the latest Git version of libjaylink, run the following command:
 
-    $ git clone https://gitlab.zapb.de/libjaylink/libjaylink.git
-    $ cd libjaylink
-    $ ./autogen.sh
-    $ ./configure
-    $ make
+    git clone https://gitlab.zapb.de/libjaylink/libjaylink.git
 
-After `make` finishes without any errors, use the following command to install
-libjaylink:
+Next, enter the libjaylink directory:
 
-    $ make install
+    cd libjaylink
 
+Afterwards, setup Meson and compile libjaylink:
+
+    meson setup build
+    meson compile -C build
+
+After compilation finishes without any errors, use the following command to install libjaylink:
+
+    meson install -C build
 
 ## Portability
 

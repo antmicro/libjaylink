@@ -110,6 +110,9 @@ AC_CONFIG_FILES([Doxyfile])
 AC_OUTPUT
 
 echo
+AC_MSG_WARN([Building libjaylink with the GNU Autotools is deprecated and will no longer be supported in the future!])
+
+echo
 echo "libjaylink configuration summary:"
 echo " - Package version ................ $JAYLINK_VERSION_PACKAGE"
 echo " - Library version ................ $JAYLINK_VERSION_LIBRARY"
