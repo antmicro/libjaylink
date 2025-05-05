@@ -478,9 +478,6 @@ JAYLINK_API int jaylink_device_get_nickname(const struct jaylink_device *dev,
 	if (!dev || !nickname)
 		return JAYLINK_ERR_ARG;
 
-	if (dev->iface != JAYLINK_HIF_TCP)
-		return JAYLINK_ERR_NOT_SUPPORTED;
-
 	if (!dev->has_nickname)
 		return JAYLINK_ERR_NOT_AVAILABLE;
 

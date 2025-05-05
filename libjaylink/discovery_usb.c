@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
+#include <stdio.h>
 #include <sys/types.h>
 
 #include "libjaylink.h"
@@ -125,6 +126,9 @@ static struct jaylink_device *probe_device(struct jaylink_context *ctx,
 	struct libusb_device_handle *usb_devh;
 	struct jaylink_device *dev;
 	char buf[USB_SERIAL_NUMBER_LENGTH + 1];
+	char product[JAYLINK_PRODUCT_NAME_MAX_LENGTH + JAYLINK_NICKNAME_MAX_LENGTH + 1];
+	bool has_nickname;
+	char *nickname;
 	enum jaylink_usb_address usb_address;
 	uint32_t serial_number;
 	bool has_serial_number;
@@ -178,7 +182,10 @@ static struct jaylink_device *probe_device(struct jaylink_context *ctx,
 		return jaylink_ref_device(dev);
 	}
 
-	/* Open the device to be able to retrieve its serial number. */
+	/*
+	 * Open the device to be able to retrieve its product name and serial
+	 * number.
+	 */
 	ret = libusb_open(usb_dev, &usb_devh);
 
 	if (ret != LIBUSB_SUCCESS) {
@@ -187,13 +194,33 @@ static struct jaylink_device *probe_device(struct jaylink_context *ctx,
 		return NULL;
 	}
 
-	serial_number = 0;
-	has_serial_number = true;
+	/*
+	 * Retrieve the product string descriptor from the device and extract
+	 * the nickname, if available. The string has the following format:
+	 * <product> [ "_" <nickname> ].
+	 */
+	ret = libusb_get_string_descriptor_ascii(usb_devh, desc.iProduct,
+		(unsigned char *)product, sizeof(product));
+
+	if (ret < 0) {
+		nickname = NULL;
+		log_warn(ctx, "Failed to retrieve product string: %s",
+			libusb_error_name(ret));
+	} else {
+		nickname = strrchr(product, '_');
+		if (nickname != NULL)
+			nickname++;
+	}
+
+	has_nickname = nickname != NULL && strlen(nickname) > 0;
 
 	ret = libusb_get_string_descriptor_ascii(usb_devh, desc.iSerialNumber,
 		(unsigned char *)buf, USB_SERIAL_NUMBER_LENGTH + 1);
 
 	libusb_close(usb_devh);
+
+	serial_number = 0;
+	has_serial_number = true;
 
 	if (ret < 0) {
 		log_warn(ctx, "Failed to retrieve serial number: %s",
@@ -215,6 +242,11 @@ static struct jaylink_device *probe_device(struct jaylink_context *ctx,
 	else
 		log_dbg(ctx, "Device: Serial number = N/A");
 
+	if (nickname != NULL)
+		log_dbg(ctx, "Device: Nickname = %s", nickname);
+	else
+		log_dbg(ctx, "Device: Nickname = N/A");
+
 	log_dbg(ctx, "Allocating new device instance");
 
 	dev = device_allocate(ctx);
@@ -229,6 +261,11 @@ static struct jaylink_device *probe_device(struct jaylink_context *ctx,
 	dev->usb_address = usb_address;
 	dev->serial_number = serial_number;
 	dev->has_serial_number = has_serial_number;
+
+	if (has_nickname)
+		snprintf(dev->nickname, sizeof(dev->nickname), "%s", nickname);
+
+	dev->has_nickname = has_nickname;
 
 	return dev;
 }

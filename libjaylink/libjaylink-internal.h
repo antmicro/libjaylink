@@ -113,12 +113,7 @@ struct jaylink_device {
 	char product_name[JAYLINK_PRODUCT_NAME_MAX_LENGTH];
 	/** Indicates whether the product name is available. */
 	bool has_product_name;
-	/**
-	 * Nickname.
-	 *
-	 * This field is used for devices with host interface #JAYLINK_HIF_TCP
-	 * only.
-	 */
+	/** Nickname. */
 	char nickname[JAYLINK_NICKNAME_MAX_LENGTH];
 	/** Indicates whether the nickname is available. */
 	bool has_nickname;
