@@ -1,7 +1,7 @@
 # Hacking
 
 This document describes how to start hacking on the libjaylink project.
-Make sure you read through the README.md file before continuing.
+Make sure you read through the [README](README.md) file before continuing.
 
 
 ## Coding style
