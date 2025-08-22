@@ -52,6 +52,9 @@ libjaylink supports the following operating systems:
    - Cygwin, MinGW and MSYS2
  - OS X
 
+## Contribution
+
+If you would like to contribute to this project, whether by adding new features or reporting bugs, please read the relevant sections in [HACKING](HACKING.md).
 
 ## Support
 
