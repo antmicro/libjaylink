@@ -49,10 +49,10 @@
  */
 
 /** Macro to mark private libjaylink symbol. */
-#if defined(_WIN32) || defined(__MSYS__) || defined(__CYGWIN__)
-#define JAYLINK_PRIV
-#else
+#ifndef _WIN32
 #define JAYLINK_PRIV __attribute__ ((visibility ("hidden")))
+#else
+#define JAYLINK_PRIV
 #endif
 
 /** Calculate the minimum of two numeric values. */
