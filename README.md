@@ -64,8 +64,8 @@ If you appreciate the project, feel free to donate on Liberapay:
 
 ## Copyright and license
 
-libjaylink is licensed under the terms of the GNU General Public License (GPL),
-version 2 or later. See COPYING file for details.
+libjaylink is licensed under the terms of the GNU Lesser General Public License (LGPL) v2.1 or later.
+See COPYING file for details.
 
 ## Website
 

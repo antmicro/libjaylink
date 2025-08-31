@@ -1,7 +1,7 @@
 project(
   'libjaylink', 'c',
   version: '0.4.0',
-  license: ' GPL-2.0-or-later',
+  license: ' LGPL-2.1-or-later',
   meson_version: '>= 0.53.0',
   default_options: [
     'c_std=gnu99',
