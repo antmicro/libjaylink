@@ -435,7 +435,7 @@ struct jaylink_device;
 struct jaylink_device_handle;
 
 /** Macro to mark public libjaylink API symbol. */
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__MSYS__) || defined(__CYGWIN__)
 #define JAYLINK_API
 #else
 #define JAYLINK_API __attribute__ ((visibility ("default")))
