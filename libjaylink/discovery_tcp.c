@@ -284,7 +284,12 @@ JAYLINK_PRIV int discovery_tcp_scan(struct jaylink_context *ctx)
 
 	while (true) {
 		FD_ZERO(&rfds);
+#ifdef _WIN32
+		/* Prevent -Wsign-compare on Windows */
+		FD_SET((SOCKET)sock, &rfds);
+#else
 		FD_SET(sock, &rfds);
+#endif
 
 		ret = select(sock + 1, &rfds, NULL, NULL, &timeout);
 

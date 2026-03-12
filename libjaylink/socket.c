@@ -62,7 +62,12 @@ JAYLINK_PRIV int socket_connect(int sock, const struct sockaddr *address,
 		return JAYLINK_OK;
 
 	FD_ZERO(&fds);
+#ifdef _WIN32
+	/* Prevent -Wsign-compare on Windows */
+	FD_SET((SOCKET)sock, &fds);
+#else
 	FD_SET(sock, &fds);
+#endif
 
 	tv.tv_sec = timeout / 1000;
 	tv.tv_usec = (timeout % 1000) * 1000;
